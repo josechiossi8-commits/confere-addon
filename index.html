@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Confere Add-on — Minecraft Bedrock</title>
+  <style>
+    :root { color-scheme: dark; --bg:#101714; --panel:#19231e; --panel2:#202d26; --text:#f1f5f1; --muted:#b6c4ba; --green:#69db8a; --line:#34443a; --red:#ff8383; --yellow:#ffd166; }
+    * { box-sizing:border-box }
+    body { margin:0; font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif; background:radial-gradient(ellipse at top,#21382a,var(--bg) 55%); color:var(--text); min-height:100vh; }
+    main { width:min(760px,100%); margin:0 auto; padding:30px 18px 50px }
+    header { margin-bottom:22px }
+    .tag { color:var(--green); text-transform:uppercase; letter-spacing:.12em; font-size:.75rem; font-weight:750 }
+    h1 { font-size:clamp(1.9rem,7vw,3.1rem); line-height:1.05; margin:.35rem 0 .65rem }
+    p { color:var(--muted); margin:.5rem 0 }
+    .card { background:rgba(25,35,30,.96); border:1px solid var(--line); border-radius:18px; padding:20px; margin:16px 0; box-shadow:0 12px 30px #0002 }
+    .drop { display:block; border:2px dashed #557360; border-radius:14px; padding:28px 16px; text-align:center; background:#1b2a20; cursor:pointer; transition:.15s }
+    .drop:hover,.drop:focus-within { border-color:var(--green); background:#213629 }
+    .drop strong { display:block; color:var(--text); font-size:1.1rem; margin-bottom:5px }
+    .drop small { color:var(--muted) }
+    input[type=file] { display:block; width:100%; margin-top:14px; color:var(--muted) }
+    .notice { font-size:.88rem; margin-top:16px }
+    .notice strong { color:var(--green) }
+    .hidden { display:none!important }
+    .result-head { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+    .badge { border-radius:99px; padding:5px 11px; font-size:.85rem; font-weight:750; background:#24422c; color:#9df0b2 }
+    .badge.warning { background:#493b1e; color:var(--yellow) }
+    .badge.error { background:#492525; color:var(--red) }
+    h2 { font-size:1.2rem; margin:0 }
+    h3 { font-size:1rem; margin:20px 0 5px }
+    dl { display:grid; grid-template-columns:max-content 1fr; gap:5px 12px; margin:16px 0 0; font-size:.92rem }
+    dt { color:var(--muted) } dd { margin:0; overflow-wrap:anywhere }
+    ul { padding-left:22px; margin:10px 0 0 }
+    li { margin:8px 0; overflow-wrap:anywhere }
+    li.error::marker { color:var(--red) } li.warning::marker { color:var(--yellow) }
+    .empty { color:var(--muted) }
+    details { border-top:1px solid var(--line); margin-top:18px; padding-top:14px }
+    summary { cursor:pointer; font-weight:650 }
+    code { background:#0d1310; border-radius:5px; padding:2px 5px }
+    footer { color:var(--muted); font-size:.82rem; padding:12px 3px }
+    .sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0 }
+  </style>
+  <script src="validator.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="tag">Minecraft Bedrock · verificação local</div>
+      <h1>Confere Add-on</h1>
+      <p>Uma checagem rápida do arquivo <code>.mcpack</code>: procura o manifest, valida o JSON e confere campos básicos antes de você instalar.</p>
+    </header>
+
+    <section class="card" aria-labelledby="upload-title">
+      <h2 id="upload-title">Escolha um pacote</h2>
+      <label class="drop" for="pack-file">
+        <strong>Toque para selecionar um .mcpack</strong>
+        <small>Também aceita ZIP de add-on exportado do Bedrock.</small>
+        <input id="pack-file" type="file" accept=".mcpack,.zip,application/zip">
+      </label>
+      <p class="notice"><strong>Privacidade:</strong> o arquivo é lido só nesta página, no seu aparelho. Nada é enviado para um servidor. O verificador não instala nem altera o pacote.</p>
+      <p class="notice">Limites: até 50 MiB por pacote, 500 itens, 10 MiB por arquivo e 100 MiB descompactados. Não abra arquivos de origem desconhecida só porque passaram nesta checagem.</p>
+      <p id="status" class="sr" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="result" class="card hidden" aria-live="polite">
+      <div class="result-head"><h2 id="result-title">Resultado</h2><span id="badge" class="badge"></span></div>
+      <dl id="facts"></dl>
+      <h3>Checagens</h3>
+      <ul id="issues"></ul>
+      <details>
+        <summary>O que esta checagem não garante</summary>
+        <p>Ela não executa nem interpreta scripts, não confere compatibilidade com a sua versão do Minecraft, dependências do jogo, conteúdo gráfico inteiro, comportamento em mundo, assinatura ou segurança do código. Um pacote pode ter outro problema mesmo sem avisos aqui. É uma análise estrutural básica, não uma certificação oficial da Mojang.</p>
+      </details>
+    </section>
+    <footer>Projeto aberto · sem bibliotecas externas · funciona no navegador com suporte a ZIP deflate-raw. Se o navegador não oferecer esse recurso, pacotes compactados podem não ser lidos; tente um Chromium atualizado.</footer>
+  </main>
+</body>
+</html>
