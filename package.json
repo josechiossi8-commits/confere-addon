@@ -1,0 +1,9 @@
+{
+  "name": "confere-addon-bedrock",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Verificador local e básico de pacotes Minecraft Bedrock .mcpack",
+  "scripts": {
+    "test": "python3 tests/generate_fixtures.py && node --test tests/*.test.mjs"
+  }
+}
